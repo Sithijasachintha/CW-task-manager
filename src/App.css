@@ -17,6 +17,20 @@
   }
 }
 
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+#root {
+  width: 100%;
+}
 .hero {
   position: relative;
 
