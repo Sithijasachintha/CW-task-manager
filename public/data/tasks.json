@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "title": "Finish the React coursework build",
+    "description": "Complete the TaskPulse pages, check the routes, and make sure create, update and delete all work.",
+    "priority": "High",
+    "status": "In Progress",
+    "dueDate": "2027-01-05",
+    "category": "University"
+  },
+  {
+    "id": 2,
+    "title": "Study TypeScript types",
+    "description": "Revise unions, typed props and how to avoid using any in component state.",
+    "priority": "Medium",
+    "status": "Pending",
+    "dueDate": "2026-12-18",
+    "category": "University"
+  },
+  {
+    "id": 3,
+    "title": "Prepare the evidence PDF",
+    "description": "Write a short explanation for each section and add captioned screenshots of the working app.",
+    "priority": "High",
+    "status": "Pending",
+    "dueDate": "2027-01-06",
+    "category": "University"
+  },
+  {
+    "id": 4,
+    "title": "Deploy the app to GitHub Pages",
+    "description": "Set the Vite base path, push the site, and open a hash route to confirm navigation works.",
+    "priority": "High",
+    "status": "Pending",
+    "dueDate": "2026-12-20",
+    "category": "University"
+  },
+  {
+    "id": 5,
+    "title": "Revise for the in-class test",
+    "description": "Review components, accessibility and state management before the ICT.",
+    "priority": "High",
+    "status": "Pending",
+    "dueDate": "2027-01-07",
+    "category": "University"
+  },
+  {
+    "id": 6,
+    "title": "Submit the overdue lab worksheet",
+    "description": "Email the lab worksheet that was due earlier this week and note it in the module forum.",
+    "priority": "High",
+    "status": "Pending",
+    "dueDate": "2026-12-09",
+    "category": "University"
+  },
+  {
+    "id": 7,
+    "title": "Gym session at the sports hall",
+    "description": "Book a lane and complete a short session after lectures.",
+    "priority": "Low",
+    "status": "Completed",
+    "dueDate": "2026-12-08",
+    "category": "Health"
+  },
+  {
+    "id": 8,
+    "title": "Read the module handbook",
+    "description": "Check the coursework weighting, the late penalty and the submission checklist.",
+    "priority": "Medium",
+    "status": "Completed",
+    "dueDate": "2026-12-02",
+    "category": "University"
+  },
+  {
+    "id": 9,
+    "title": "Buy groceries for the week",
+    "description": "Pick up rice, vegetables and coffee so weekday lunches are covered.",
+    "priority": "Low",
+    "status": "Pending",
+    "dueDate": "2026-12-14",
+    "category": "Personal"
+  },
+  {
+    "id": 10,
+    "title": "Update CV with this project",
+    "description": "Add TaskPulse to the projects section, including React, TypeScript and the tests.",
+    "priority": "Medium",
+    "status": "Pending",
+    "dueDate": "2026-12-10",
+    "category": "Career"
+  },
+  {
+    "id": 11,
+    "title": "Call home on Sunday",
+    "description": "Catch up with family and talk through the January deadline.",
+    "priority": "Low",
+    "status": "Completed",
+    "dueDate": "2026-12-07",
+    "category": "Personal"
+  },
+  {
+    "id": 12,
+    "title": "Library study session",
+    "description": "Meet course mates in the library to review routing and the task form together.",
+    "priority": "Medium",
+    "status": "In Progress",
+    "dueDate": "2026-12-12",
+    "category": "University"
+  }
+]
