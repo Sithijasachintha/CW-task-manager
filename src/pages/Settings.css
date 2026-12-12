@@ -1,0 +1,38 @@
+.settings-block {
+  margin-bottom: 16px;
+}
+
+.settings-block h2 {
+  margin: 0 0 12px;
+  color: #172554;
+  font-size: 18px;
+}
+
+.settings-block p {
+  color: #334155;
+  margin: 0 0 16px;
+}
+
+.session-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.session-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.session-list dt {
+  color: #475569;
+}
+
+.session-list dd {
+  margin: 0;
+  color: #172554;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

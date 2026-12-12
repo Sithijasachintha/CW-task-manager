@@ -1,50 +1,44 @@
+import { useId } from "react";
+import { Link } from "react-router-dom";
+import type { Task } from "../types/task";
+import { formatDisplayDate } from "../utils/dates";
+import EmptyState from "./EmptyState";
+import StatusBadge from "./StatusBadge";
 import "./TaskList.css";
-type Task = {
-  id: number;
-  title: string;
-  priority: string;
-  status: string;
+
+type TaskListProps = {
+  tasks: Task[];
+  heading: string;
+  emptyTitle: string;
+  emptyMessage: string;
 };
 
-const tasks: Task[] = [
-  {
-    id: 1,
-    title: "Complete React coursework",
-    priority: "High",
-    status: "In Progress",
-  },
-  {
-    id: 2,
-    title: "Study TypeScript basics",
-    priority: "Medium",
-    status: "Pending",
-  },
-  {
-    id: 3,
-    title: "Prepare project documentation",
-    priority: "High",
-    status: "Pending",
-  },
-];
+function TaskList({ tasks, heading, emptyTitle, emptyMessage }: TaskListProps) {
+  const headingId = useId();
 
-function TaskList() {
   return (
-    <div className="task-list">
-      <h2>Recent Tasks</h2>
-
-      {tasks.map((task) => (
-        <div className="task-item" key={task.id}>
-          <div>
-            <h3>{task.title}</h3>
-            <p>Priority: {task.priority}</p>
-          </div>
-
-          <span className="task-status">
-            {task.status}
-          </span>
-        </div>
-      ))}
-    </div>
+    <section className="task-list" aria-labelledby={headingId}>
+      <h2 id={headingId}>{heading}</h2>
+      {tasks.length === 0 ? (
+        <EmptyState title={emptyTitle} message={emptyMessage} />
+      ) : (
+        <ul className="task-items">
+          {tasks.map((task) => (
+            <li key={task.id}>
+              <Link className="task-item" to={`/tasks/${task.id}`}>
+                <div>
+                  <h3>{task.title}</h3>
+                  <p>
+                    {task.category} · Priority: {task.priority} · Due {formatDisplayDate(task.dueDate)}
+                  </p>
+                </div>
+                <StatusBadge status={task.status} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 

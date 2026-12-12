@@ -1,53 +1,45 @@
-import Sidebar from "./components/Sidebar";
-import StatCard from "./components/StatCard";
-import TaskList from "./components/TaskList";
+import { lazy } from "react";
+import { HashRouter, Route, Routes } from "react-router-dom";
+import ErrorBoundary from "./components/ErrorBoundary";
+import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ToastProvider from "./components/ToastProvider";
+import Login from "./pages/Login";
+import NotFound from "./pages/NotFound";
 import "./App.css";
+import "./styles/controls.css";
+
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const TasksPage = lazy(() => import("./pages/Tasks"));
+const TaskCreatePage = lazy(() => import("./pages/TaskCreate"));
+const TaskDetailPage = lazy(() => import("./pages/TaskDetail"));
+const CalendarPage = lazy(() => import("./pages/Calendar"));
+const StatisticsPage = lazy(() => import("./pages/Statistics"));
+const SettingsPage = lazy(() => import("./pages/Settings"));
 
 function App() {
   return (
-    <div className="app-layout">
-      <Sidebar />
-      <main className="main-content">
-        <header className="dashboard-header">
-          <div>
-            <h1>Dashboard</h1>
-            <p>Welcome back! Here's your task overview.</p>
-          </div>
-
-          <button className="add-task-btn">
-            + Add Task
-          </button>
-        </header>
-
-        <section className="stats-container">
-          <StatCard
-            title="Total Tasks"
-            count={12}
-            color="#2563eb"
-          />
-
-          <StatCard
-            title="Pending Tasks"
-            count={5}
-            color="#f59e0b"
-          />
-
-          <StatCard
-            title="In Progress"
-            count={3}
-            color="#8b5cf6"
-          />
-
-          <StatCard
-            title="Completed"
-            count={4}
-            color="#16a34a"
-          />
-        </section>
-
-        <TaskList />
-      </main>
-    </div>
+    <HashRouter>
+      <ErrorBoundary>
+        <ToastProvider>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route element={<ProtectedRoute />}>
+              <Route element={<Layout />}>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/tasks" element={<TasksPage />} />
+                <Route path="/tasks/new" element={<TaskCreatePage />} />
+                <Route path="/tasks/:id" element={<TaskDetailPage />} />
+                <Route path="/calendar" element={<CalendarPage />} />
+                <Route path="/statistics" element={<StatisticsPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+              </Route>
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </ToastProvider>
+      </ErrorBoundary>
+    </HashRouter>
   );
 }
 
