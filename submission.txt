@@ -1,0 +1,3 @@
+GitHub repository URL: https://github.com/Sithijasachintha/CW-task-manager
+GitHub Pages URL: REPLACE_WITH_THE_LIVE_PAGES_URL
+Final commit hash: REPLACE_WITH_THE_OUTPUT_OF_git_rev-parse_HEAD
