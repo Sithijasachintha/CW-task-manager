@@ -1,0 +1,13 @@
+.empty-state {
+  padding: 8px 0 4px;
+}
+
+.empty-title {
+  color: #172554;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.empty-state p:last-of-type {
+  margin-bottom: 12px;
+}

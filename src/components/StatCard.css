@@ -7,11 +7,35 @@
 }
 
 .stat-card p {
-  color: #64748b;
+  color: #475569;
   font-size: 14px;
 }
 
-.stat-card h2 {
+.stat-count {
   font-size: 32px;
   margin: 10px 0 0;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-count {
+    font-size: 28px;
+  }
 }
