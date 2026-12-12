@@ -1,53 +1,88 @@
-
+import { useState } from "react";
 import {
-  LayoutDashboard,
   CalendarDays,
   ChartNoAxesColumnIncreasing,
+  LayoutDashboard,
+  ListTodo,
+  LogOut,
   Settings,
-  LogOut
 } from "lucide-react";
-
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../store/useAuthStore";
 import "./Sidebar.css";
 
+function linkClass({ isActive }: { isActive: boolean }) {
+  return isActive ? "active" : "";
+}
+
 function Sidebar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const logout = useAuthStore((state) => state.logout);
+  const username = useAuthStore((state) => state.username);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  function handleLogout() {
+    logout("You have logged out.");
+    closeMenu();
+    navigate("/login", { replace: true });
+  }
+
   return (
     <aside className="sidebar">
-      <h2 className="logo">TaskPulse</h2>
-
-      <div className="sidebar-title">
-        MENU
+      <div className="sidebar-top">
+        <p className="logo">TaskPulse</p>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="main-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? "Close" : "Menu"}
+        </button>
       </div>
 
-      <div className="sidebar-nav">
-        <a href="/dashboard">
-          <LayoutDashboard size={20} />
+      <p className="sidebar-title">MENU</p>
+
+      <nav
+        id="main-menu"
+        className={menuOpen ? "sidebar-nav is-open" : "sidebar-nav"}
+        aria-label="Main menu"
+      >
+        <NavLink to="/" end className={linkClass} onClick={closeMenu}>
+          <LayoutDashboard size={20} aria-hidden="true" />
           <span>Dashboard</span>
-        </a>
-
-        <a href="/calendar">
-          <CalendarDays size={20} />
+        </NavLink>
+        <NavLink to="/tasks" className={linkClass} onClick={closeMenu}>
+          <ListTodo size={20} aria-hidden="true" />
+          <span>Tasks</span>
+        </NavLink>
+        <NavLink to="/calendar" className={linkClass} onClick={closeMenu}>
+          <CalendarDays size={20} aria-hidden="true" />
           <span>Calendar</span>
-        </a>
-
-        <a href="/statistics">
-          <ChartNoAxesColumnIncreasing size={20} />
+        </NavLink>
+        <NavLink to="/statistics" className={linkClass} onClick={closeMenu}>
+          <ChartNoAxesColumnIncreasing size={20} aria-hidden="true" />
           <span>Statistics</span>
-        </a>
-
-        <a href="/settings">
-          <Settings size={20} />
+        </NavLink>
+        <NavLink to="/settings" className={linkClass} onClick={closeMenu}>
+          <Settings size={20} aria-hidden="true" />
           <span>Settings</span>
-        </a>
-
-        <a href="/logout">
-          <LogOut size={20} />
+        </NavLink>
+        <button type="button" onClick={handleLogout}>
+          <LogOut size={20} aria-hidden="true" />
           <span>Logout</span>
-        </a>
-      </div>
+        </button>
+      </nav>
 
-      <div className="sidebar-footer">
+      <footer className="sidebar-footer">
+        {username && <p>Signed in as {username}</p>}
         <p>SithijaGeorge © 2026</p>
-      </div>
+      </footer>
     </aside>
   );
 }

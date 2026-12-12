@@ -1,4 +1,3 @@
-
 .task-list {
   background-color: white;
   padding: 25px;
@@ -9,6 +8,14 @@
 
 .task-list h2 {
   margin-bottom: 20px;
+  color: #172554;
+  font-size: 20px;
+}
+
+.task-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .task-item {
@@ -18,24 +25,33 @@
   padding: 18px 0;
   border-bottom: 1px solid #e2e8f0;
   gap: 15px;
+  text-decoration: none;
+  color: inherit;
 }
 
 .task-item h3 {
   font-size: 16px;
   margin: 0 0 8px;
+  color: #172554;
+  overflow-wrap: anywhere;
 }
 
 .task-item p {
   font-size: 13px;
-  color: #64748b;
+  color: #475569;
   margin: 0;
 }
 
-.task-status {
-  background-color: #dbeafe;
-  color: #1d4ed8;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  white-space: nowrap;
+.task-items li:last-child .task-item {
+  border-bottom: none;
+}
+
+@media (max-width: 760px) {
+  .task-list {
+    padding: 16px;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+  }
 }

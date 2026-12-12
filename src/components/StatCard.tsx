@@ -1,4 +1,5 @@
 import "./StatCard.css";
+
 type StatCardProps = {
   title: string;
   count: number;
@@ -9,7 +10,9 @@ function StatCard({ title, count, color }: StatCardProps) {
   return (
     <div className="stat-card">
       <p>{title}</p>
-      <h2 style={{ color: color }}>{count}</h2>
+      <p className="stat-count" style={{ color }}>
+        {count}
+      </p>
     </div>
   );
 }
