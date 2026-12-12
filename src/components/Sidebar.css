@@ -40,6 +40,7 @@
   border-radius: 8px;
   box-sizing: border-box;
   width: 100%;
+  transition: 0.2s;
 }
 
 .sidebar-nav a:hover,
@@ -52,4 +53,14 @@
   margin-top: auto;
   color: #94a3b8;
   font-size: 12px;
+}
+
+.sidebar-nav a.active {
+  background-color: #6366f1;
+  color: white;
+}
+
+.sidebar-nav a:hover:not(.active) {
+  background-color: #f1f5f9;
+  color: #6366f1;
 }

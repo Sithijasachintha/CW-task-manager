@@ -1,0 +1,41 @@
+
+.task-list {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.task-list h2 {
+  margin-bottom: 20px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 15px;
+}
+
+.task-item h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.task-item p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.task-status {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}

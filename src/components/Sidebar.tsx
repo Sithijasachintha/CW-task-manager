@@ -1,4 +1,12 @@
-import { LayoutDashboard, LogOut, Package, Settings, Users } from "lucide-react";
+
+import {
+  LayoutDashboard,
+  CalendarDays,
+  ChartNoAxesColumnIncreasing,
+  Settings,
+  LogOut
+} from "lucide-react";
+
 import "./Sidebar.css";
 
 function Sidebar() {
@@ -16,14 +24,14 @@ function Sidebar() {
           <span>Dashboard</span>
         </a>
 
-        <a href="/customers">
-          <Users size={20} />
-          <span>Customers</span>
+        <a href="/calendar">
+          <CalendarDays size={20} />
+          <span>Calendar</span>
         </a>
 
-        <a href="/products">
-          <Package size={20} />
-          <span>Products</span>
+        <a href="/statistics">
+          <ChartNoAxesColumnIncreasing size={20} />
+          <span>Statistics</span>
         </a>
 
         <a href="/settings">
